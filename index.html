@@ -18,23 +18,23 @@
 <link rel="icon" href="icon-192.png?v=191591d3">
 <link rel="apple-touch-icon" href="icon-180.png?v=238cd17b">
 <link rel="manifest" href="manifest.webmanifest?v=6ed21591">
-<link rel="preload" as="script" href="app.js?v=e7766a4b">
+<link rel="preload" as="script" href="app.js?v=5171f3da">
 <link rel="preload" as="fetch" crossorigin href="packs/dining.bin?v=fc376f15">
 <link rel="preload" as="fetch" crossorigin href="packs/dolls.bin?v=1971a3e1">
 <link rel="preload" as="fetch" crossorigin href="packs/outside.bin?v=6be37157">
 <link rel="preload" as="fetch" crossorigin href="packs/elders.bin?v=b45017f9">
-<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/batang.woff?v=4dafcc39">
-<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/batangB.woff?v=15e7f2fe">
-<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/pen.woff?v=a4eb33d3">
-<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/sign.woff?v=66ad99f2">
-<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/title.woff?v=309255c9">
-<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/plex.woff?v=045da3f7">
-<style>@font-face{font-family:batang;src:url(fonts/batang.woff?v=4dafcc39) format('woff');font-display:swap}
-@font-face{font-family:batangB;src:url(fonts/batangB.woff?v=15e7f2fe) format('woff');font-display:swap}
-@font-face{font-family:pen;src:url(fonts/pen.woff?v=a4eb33d3) format('woff');font-display:swap}
-@font-face{font-family:sign;src:url(fonts/sign.woff?v=66ad99f2) format('woff');font-display:swap}
-@font-face{font-family:title;src:url(fonts/title.woff?v=309255c9) format('woff');font-display:swap}
-@font-face{font-family:plex;src:url(fonts/plex.woff?v=045da3f7) format('woff');font-display:swap}
+<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/batang.woff?v=668dcbb8">
+<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/batangB.woff?v=2120834d">
+<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/pen.woff?v=211a79ae">
+<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/sign.woff?v=696d729a">
+<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/title.woff?v=b9746d12">
+<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/plex.woff?v=2ecddeb0">
+<style>@font-face{font-family:batang;src:url(fonts/batang.woff?v=668dcbb8) format('woff');font-display:swap}
+@font-face{font-family:batangB;src:url(fonts/batangB.woff?v=2120834d) format('woff');font-display:swap}
+@font-face{font-family:pen;src:url(fonts/pen.woff?v=211a79ae) format('woff');font-display:swap}
+@font-face{font-family:sign;src:url(fonts/sign.woff?v=696d729a) format('woff');font-display:swap}
+@font-face{font-family:title;src:url(fonts/title.woff?v=b9746d12) format('woff');font-display:swap}
+@font-face{font-family:plex;src:url(fonts/plex.woff?v=2ecddeb0) format('woff');font-display:swap}
 :root{--ink:#f4ead4;--dim:#cbbf9f;--brass:#c9a055;--brass2:#e8c987;--red:#a02a2c;--navy:#2c3f63;--panel:#121c17;--paper:#eadcc0;--pen:#2a3350;--safe:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#0b0808;overflow:hidden;touch-action:none;color:var(--ink);font-family:batang,serif;word-break:keep-all;-webkit-user-select:none;user-select:none}
@@ -166,7 +166,10 @@ button:focus-visible{outline:2px solid var(--brass2);outline-offset:3px}
 .ask .paper{text-align:center}
 .ask .paper .picks button{color:#4a2a18;border-color:#8a6a3a}
 .ask .paper .picks button:hover{color:#17110a}
-.load{position:absolute;inset:0;display:grid;place-items:center;background:#0b0808;font:20px/1 sign;color:#b7a988;transition:opacity .8s}
+.load{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:26px;background:#0b0808;font:20px/1.4 sign;color:#b7a988;text-align:center;padding:0 24px;transition:opacity .8s;pointer-events:none}
+.load svg{width:104px;transform-origin:50% 64%;animation:turn 2.6s cubic-bezier(.5,0,.3,1) infinite;will-change:transform}
+.load small{display:block;font-size:15px;opacity:.7;margin-top:4px}
+@keyframes turn{to{transform:rotate(1turn)}}
 .black{position:absolute;inset:0;background:#070505;pointer-events:none!important;opacity:0;transition:opacity .7s}
 .end{position:absolute;inset:0;animation:fade 3.2s ease-out;background:linear-gradient(180deg,rgba(24,8,12,.5),rgba(24,8,12,.16) 45%,rgba(14,6,10,.55));display:grid;place-content:center;justify-items:center;text-align:center;gap:10px;padding:30px;font:22px/1.9 batang;text-shadow:0 1px 14px #000;pointer-events:none!important}
 .end .big{font:clamp(44px,8vw,86px)/1.15 title}
@@ -192,14 +195,14 @@ button:focus-visible{outline:2px solid var(--brass2);outline-offset:3px}
  .memo{font-size:24px;top:74px;width:88vw}.card .big{font-size:40px}.wind{width:140px;height:140px}.words button,.slots button{font-size:25px;padding:11px 13px 9px}.slots i{width:58px;height:38px}.end{font-size:18px}.end .to{font-size:28px}
 }
 @media (max-height:520px){.sheet{padding:14px 20px 70px}.paper{font-size:25px;padding:22px 34px}.paper.shaky{font-size:26px}.diary{font-size:23px;line-height:1.36}.diary h3{font-size:28px}.paper.small{padding:20px 30px}.test{font-size:25px}.test label{margin:5px 0}.test button.blank{font-size:24px;padding:5px 14px 4px}.test .go{margin-top:8px;padding:11px 20px 9px}.log{max-height:calc(100vh - 96px);padding:18px 26px}.close{bottom:calc(12px + var(--safe));padding:11px 24px 9px}.sheet.show{padding-top:14px}.memo{top:12px;font-size:22px;padding:10px 24px 9px}.item{width:52px;height:52px}.item img{width:44px;height:44px}.foot{bottom:calc(8px + var(--safe))}.back{padding:11px 14px 9px}.talk{min-height:104px;padding:24px 32px 14px}.line{font-size:18px;line-height:1.5}.title h1{font-size:54px}.wind{width:104px;height:104px}.title{padding-top:20px}}
-@media (prefers-reduced-motion:reduce){.hot i,.next{animation:none}.talkbox,.paper,.memo{animation:none}}
+@media (prefers-reduced-motion:reduce){.hot i,.next,.load svg{animation:none}.talkbox,.paper,.memo{animation:none}}
 </style>
 </head>
 <body>
 <canvas id="gl"></canvas>
 <div id="ui"></div>
-<div class="load">태엽을 찾는 중</div>
+<div class="load"><svg viewBox="30 40 140 100" aria-hidden="true"><path d="M100 92c-14-34-62-38-62-4 0 26 34 30 56 24v14h12v-14c22 6 56 2 56-24 0-34-48-30-62 4zM52 90c0-16 26-14 36 6-14 6-36 6-36-6zm96 0c0 12-22 12-36 6 10-20 36-22 36-6z" fill="#d7ab57"/><circle cx="100" cy="104" r="11" fill="#f0d08c"/></svg><span>태엽을 찾는 중<small>처음에는 몇 초 걸려요</small></span></div>
 <script>PACKS={"coach":"packs/coach.bin?v=3656e376","dining":"packs/dining.bin?v=fc376f15","dolls":"packs/dolls.bin?v=1971a3e1","elders":"packs/elders.bin?v=b45017f9","engine":"packs/engine.bin?v=561173a7","living":"packs/living.bin?v=d0d07f3e","outside":"packs/outside.bin?v=6be37157","parlor":"packs/parlor.bin?v=4d18fe2e","sleeper":"packs/sleeper.bin?v=0a72a7b8"}</script>
-<script src="app.js?v=e7766a4b"></script>
+<script src="app.js?v=5171f3da"></script>
 </body>
 </html>
