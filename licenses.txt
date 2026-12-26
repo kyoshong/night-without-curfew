@@ -1,4 +1,4 @@
-통금 없는 밤: third-party licenses
+비밀 없는 밤: third-party licenses
 
 Fonts (reduced to the characters used in the game), all under the SIL Open Font License 1.1:
 
