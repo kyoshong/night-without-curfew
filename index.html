@@ -18,23 +18,23 @@
 <link rel="icon" href="icon-192.png?v=191591d3">
 <link rel="apple-touch-icon" href="icon-180.png?v=238cd17b">
 <link rel="manifest" href="manifest.webmanifest?v=bcaf5ce4">
-<link rel="preload" as="script" href="app.js?v=e8d8568a">
+<link rel="preload" as="script" href="app.js?v=d806c628">
 <link rel="preload" as="fetch" crossorigin href="packs/dining.bin?v=1ffbe8de">
 <link rel="preload" as="fetch" crossorigin href="packs/dolls.bin?v=1971a3e1">
-<link rel="preload" as="fetch" crossorigin href="packs/outside.bin?v=6be37157">
+<link rel="preload" as="fetch" crossorigin href="packs/outside.bin?v=25cd6930">
 <link rel="preload" as="fetch" crossorigin href="packs/elders.bin?v=b45017f9">
-<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/batang.woff?v=416ff376">
-<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/batangB.woff?v=c160a55c">
-<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/pen.woff?v=3d71cf03">
-<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/sign.woff?v=5f31d6aa">
-<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/title.woff?v=a012e266">
-<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/plex.woff?v=c2d56015">
-<style>@font-face{font-family:batang;src:url(fonts/batang.woff?v=416ff376) format('woff');font-display:swap}
-@font-face{font-family:batangB;src:url(fonts/batangB.woff?v=c160a55c) format('woff');font-display:swap}
-@font-face{font-family:pen;src:url(fonts/pen.woff?v=3d71cf03) format('woff');font-display:swap}
-@font-face{font-family:sign;src:url(fonts/sign.woff?v=5f31d6aa) format('woff');font-display:swap}
-@font-face{font-family:title;src:url(fonts/title.woff?v=a012e266) format('woff');font-display:swap}
-@font-face{font-family:plex;src:url(fonts/plex.woff?v=c2d56015) format('woff');font-display:swap}
+<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/batang.woff?v=bdeedc33">
+<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/batangB.woff?v=f0612f00">
+<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/pen.woff?v=67231ab0">
+<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/sign.woff?v=4555196e">
+<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/title.woff?v=0a759e2b">
+<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/plex.woff?v=70858526">
+<style>@font-face{font-family:batang;src:url(fonts/batang.woff?v=bdeedc33) format('woff');font-display:swap}
+@font-face{font-family:batangB;src:url(fonts/batangB.woff?v=f0612f00) format('woff');font-display:swap}
+@font-face{font-family:pen;src:url(fonts/pen.woff?v=67231ab0) format('woff');font-display:swap}
+@font-face{font-family:sign;src:url(fonts/sign.woff?v=4555196e) format('woff');font-display:swap}
+@font-face{font-family:title;src:url(fonts/title.woff?v=0a759e2b) format('woff');font-display:swap}
+@font-face{font-family:plex;src:url(fonts/plex.woff?v=70858526) format('woff');font-display:swap}
 :root{--ink:#f4ead4;--dim:#cbbf9f;--brass:#c9a055;--brass2:#e8c987;--red:#a02a2c;--navy:#2c3f63;--panel:#121c17;--paper:#eadcc0;--pen:#2a3350;--safe:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#0b0808;overflow:hidden;touch-action:none;color:var(--ink);font-family:batang,serif;word-break:keep-all;-webkit-user-select:none;user-select:none}
@@ -159,6 +159,7 @@ html[lang=en] .paper:not(.ticket,.small,.test){max-width:min(660px,92vw)}html[la
 .title h1{font:clamp(44px,7.4vw,98px)/1.12 title;font-weight:400;margin:0;letter-spacing:.02em;text-align:center;text-shadow:0 4px 34px rgba(0,0,0,.65)}
 .title h1 b{display:block;font-weight:400;font-size:.98em;line-height:1;color:#e9c77c;letter-spacing:.03em;margin-bottom:.14em}
 .title h1 span{display:inline-block}
+.menu2{display:grid;gap:10px;min-width:min(300px,80vw);transform:none}.menu2 button{font:23px/1 sign;padding:15px 22px 12px;border:1px solid #8a6a3a;border-radius:4px;color:#4a2a18}.menu2 button:hover{background:rgba(120,85,40,.16)}.langb.left{right:auto;left:16px}
 .langb{position:absolute;top:calc(14px + var(--st));right:16px;font:17px/1 sign;padding:12px 16px 10px;border-radius:4px;background:rgba(18,14,10,.5);color:#eadfc6}
 .flip{display:inline-grid}.flip i{grid-area:1/1;font-style:normal;animation:flip1 1.6s 4.2s both}.flip i+i{animation-name:flip2;animation-delay:5s;color:#f0cf8a}
 @keyframes flip1{to{opacity:0}}@keyframes flip2{from{opacity:0}}
@@ -212,7 +213,7 @@ html[lang=en] .paper:not(.ticket,.small,.test){max-width:min(660px,92vw)}html[la
 <canvas id="gl"></canvas>
 <div id="ui"></div>
 <div class="load"><svg viewBox="30 40 140 100" aria-hidden="true"><path d="M100 92c-14-34-62-38-62-4 0 26 34 30 56 24v14h12v-14c22 6 56 2 56-24 0-34-48-30-62 4zM52 90c0-16 26-14 36 6-14 6-36 6-36-6zm96 0c0 12-22 12-36 6 10-20 36-22 36-6z" fill="#d7ab57"/><circle cx="100" cy="104" r="11" fill="#f0d08c"/></svg><span>태엽을 찾는 중<small>처음에는 몇 초 걸려요</small></span></div>
-<script>PACKS={"coach":"packs/coach.bin?v=19c05296","dining":"packs/dining.bin?v=1ffbe8de","dolls":"packs/dolls.bin?v=1971a3e1","elders":"packs/elders.bin?v=b45017f9","engine":"packs/engine.bin?v=66139cfa","living":"packs/living.bin?v=261b0626","outside":"packs/outside.bin?v=6be37157","parlor":"packs/parlor.bin?v=76b694b5","sleeper":"packs/sleeper.bin?v=b4d7c339"}</script>
-<script src="app.js?v=e8d8568a"></script>
+<script>PACKS={"coach":"packs/coach.bin?v=19c05296","dining":"packs/dining.bin?v=1ffbe8de","dolls":"packs/dolls.bin?v=1971a3e1","elders":"packs/elders.bin?v=b45017f9","engine":"packs/engine.bin?v=66139cfa","living":"packs/living.bin?v=261b0626","outside":"packs/outside.bin?v=25cd6930","parlor":"packs/parlor.bin?v=76b694b5","sleeper":"packs/sleeper.bin?v=b4d7c339"}</script>
+<script src="app.js?v=d806c628"></script>
 </body>
 </html>
