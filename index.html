@@ -18,23 +18,23 @@
 <link rel="icon" href="icon-192.png?v=191591d3">
 <link rel="apple-touch-icon" href="icon-180.png?v=238cd17b">
 <link rel="manifest" href="manifest.webmanifest?v=0df7d2be">
-<link rel="preload" as="script" href="app.js?v=50069e7c">
+<link rel="preload" as="script" href="app.js?v=11b9c4b3">
 <link rel="preload" as="fetch" crossorigin href="packs/dining.bin?v=1ffbe8de">
 <link rel="preload" as="fetch" crossorigin href="packs/dolls.bin?v=1971a3e1">
 <link rel="preload" as="fetch" crossorigin href="packs/outside.bin?v=81dce0de">
 <link rel="preload" as="fetch" crossorigin href="packs/elders.bin?v=b45017f9">
-<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/batang.woff?v=e86b60f1">
-<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/batangB.woff?v=92257a01">
-<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/pen.woff?v=59a481ae">
-<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/sign.woff?v=2f034df7">
-<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/title.woff?v=c99739d0">
-<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/plex.woff?v=65819702">
-<style>@font-face{font-family:batang;src:url(fonts/batang.woff?v=e86b60f1) format('woff');font-display:swap}
-@font-face{font-family:batangB;src:url(fonts/batangB.woff?v=92257a01) format('woff');font-display:swap}
-@font-face{font-family:pen;src:url(fonts/pen.woff?v=59a481ae) format('woff');font-display:swap}
-@font-face{font-family:sign;src:url(fonts/sign.woff?v=2f034df7) format('woff');font-display:swap}
-@font-face{font-family:title;src:url(fonts/title.woff?v=c99739d0) format('woff');font-display:swap}
-@font-face{font-family:plex;src:url(fonts/plex.woff?v=65819702) format('woff');font-display:swap}
+<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/batang.woff?v=e0e88270">
+<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/batangB.woff?v=8e09b17c">
+<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/pen.woff?v=9c471e68">
+<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/sign.woff?v=c62b5d89">
+<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/title.woff?v=59d4e10e">
+<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/plex.woff?v=de3d25e4">
+<style>@font-face{font-family:batang;src:url(fonts/batang.woff?v=e0e88270) format('woff');font-display:swap}
+@font-face{font-family:batangB;src:url(fonts/batangB.woff?v=8e09b17c) format('woff');font-display:swap}
+@font-face{font-family:pen;src:url(fonts/pen.woff?v=9c471e68) format('woff');font-display:swap}
+@font-face{font-family:sign;src:url(fonts/sign.woff?v=c62b5d89) format('woff');font-display:swap}
+@font-face{font-family:title;src:url(fonts/title.woff?v=59d4e10e) format('woff');font-display:swap}
+@font-face{font-family:plex;src:url(fonts/plex.woff?v=de3d25e4) format('woff');font-display:swap}
 :root{--ink:#f4ead4;--dim:#cbbf9f;--brass:#c9a055;--brass2:#e8c987;--red:#a02a2c;--navy:#2c3f63;--panel:#121c17;--paper:#eadcc0;--pen:#2a3350;--safe:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#0b0808;overflow:hidden;touch-action:none;color:var(--ink);font-family:batang,serif;word-break:keep-all;-webkit-user-select:none;user-select:none}
@@ -48,7 +48,7 @@ button:focus-visible{outline:2px solid var(--brass2);outline-offset:3px}
 
 /* top line */
 .top{position:absolute;left:var(--sl);right:var(--sr);top:var(--st);display:flex;justify-content:space-between;align-items:flex-start;padding:18px 22px;pointer-events:none!important;transition:opacity .4s}
-.top>*{pointer-events:auto}
+.top button{pointer-events:auto}
 .plate{font:22px/1 title;color:var(--brass2);background:#15291f;border:1px solid #6d5426;box-shadow:0 0 0 3px #15291f,0 0 0 4px var(--brass);border-radius:999px;padding:9px 20px 7px;letter-spacing:.06em;margin:5px}
 .plate b{font-weight:400;color:var(--ink);margin-left:10px;letter-spacing:.02em}
 .menu{display:flex;gap:4px;margin-left:auto}
@@ -96,8 +96,7 @@ button:focus-visible{outline:2px solid var(--brass2);outline-offset:3px}
 .talk:before{content:"";position:absolute;inset:8px 13px;border:1px solid rgba(201,160,85,.55);border-left-width:0;border-right-width:0;pointer-events:none}
 @keyframes rise{from{opacity:0;transform:translate(-50%,14px)}}
 .name{position:absolute;bottom:calc(100% - 14px);font:21px/1 title;padding:9px 16px 7px;border-radius:3px;letter-spacing:.04em;box-shadow:0 2px 8px rgba(0,0,0,.4);z-index:2}
-.talkwrap{position:absolute;inset:0;pointer-events:none!important}
-.talkwrap>*{pointer-events:auto}
+.talkwrap{position:absolute;inset:0;cursor:pointer;touch-action:none}
 .name.him{background:var(--navy);left:44px}
 .name.her{background:var(--red);right:44px}
 .name.etc{background:#4a3a24;left:44px}
@@ -152,7 +151,7 @@ html[lang=en] .paper:not(.ticket,.small,.test){max-width:min(660px,92vw)}html[la
 .sheet>img{height:min(70vh,700px)}
 
 /* where the free part of the phone apps ends (src/purchase.js) */
-.sell{text-align:center;text-wrap:balance}.paper.sell,.ask .paper{font-family:title}.sell h2{font:inherit;font-size:1.25em;margin:0 0 .2em}.sell p,.ask .paper p{font-size:.84em}
+.sell{text-align:center;text-wrap:balance}.paper.sell,.paper.ask{font-family:title}.sell h2{font:inherit;font-size:1.25em;margin:0 0 .2em}.sell p,.ask p{font-size:.84em}
 .sell .buy{font:22px/1.2 title;padding:16px 24px 14px;white-space:nowrap;margin-top:6px;border-radius:4px;background:#7c2522;color:#fff1d8;box-shadow:0 3px 10px rgba(60,20,10,.35)}.sell .buy b{font-weight:400;margin-left:12px;color:#f0cf8f}.sell .buy:hover{background:#93302b}
 .sell .says:empty{display:none}.sell .says{font:16px/1.45 title;color:#8a2a22;margin:12px 0 0;min-height:1.45em}
 .sell .more{display:flex;flex-wrap:wrap;justify-content:center;gap:0 26px;margin-top:2px;white-space:nowrap}.sell .more button{font:18px/1.2 title;padding:13px 4px;color:#5d4a33;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
@@ -181,10 +180,10 @@ html[lang=en] .paper:not(.ticket,.small,.test){max-width:min(660px,92vw)}html[la
 .wind .ring{fill:none;stroke:var(--brass2);stroke-width:3;stroke-dasharray:100;stroke-dashoffset:100;transform:rotate(-90deg);transform-origin:50% 50%}
 .windlab{font:21px/1.4 title;text-align:center;text-shadow:0 1px 8px #000;margin-top:6px}
 .windlab small{display:block;font:16px/1.5 title;color:#d9cba9}
-.ask{position:absolute;inset:0;display:grid;place-items:center;background:rgba(8,6,5,.5)}
-.ask .paper{text-align:center}
-.ask .paper .picks button{color:#4a2a18;border-color:#8a6a3a}
-.ask .paper .picks button:hover{color:#17110a}
+.carry{padding:12px 16px 9px;font:17px/1.2 title;color:var(--brass2);text-shadow:0 1px 8px #000;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;white-space:nowrap}
+.ask{text-align:center}.ask .picks{display:grid;min-width:210px}
+.ask .picks button{color:#4a2a18;border-color:#8a6a3a}
+.ask .picks button:hover{color:#17110a}
 .load{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:26px;background:#0b0808;font:20px/1.4 title;color:#b7a988;text-align:center;padding:0 24px;transition:opacity .8s;pointer-events:none}
 .load svg{width:104px;transform-origin:50% 64%;animation:turn 2.6s cubic-bezier(.5,0,.3,1) infinite;will-change:transform}
 .load small{display:block;font-size:15px;opacity:.7;margin-top:4px}
@@ -206,14 +205,14 @@ html[lang=en] .paper:not(.ticket,.small,.test){max-width:min(660px,92vw)}html[la
 .talk:focus{outline:none}
 
 @media (max-width:720px){
- .top{padding:10px 8px}.plate{font-size:17px;padding:8px 14px 6px}.menu button{font-size:16px;padding:12px 9px}
+ .top{padding:10px 8px}.plate{font-size:17px;padding:8px 14px 6px}html[lang=en] .top .plate{font-size:14px;letter-spacing:.02em;padding:8px 12px 6px}html[lang=en] .top .plate b{margin-left:7px}.menu button{font-size:16px;padding:12px 9px}
  .talk{padding:28px 22px 22px;min-height:136px;--c:9px}.line{font-size:18.5px;line-height:1.66}.line.far{font-size:26px}.line.side{font-size:17px}.name{font-size:18px}.name.him,.name.etc{left:22px}.name.her{right:22px}
  .paper{font-size:27px;padding:32px 26px}.paper.shaky{font-size:29px}.diary{font-size:26px}.diary h3{font-size:34px}.ticket{padding:0}.ticket .t2{font-size:34px}.ticket .t3 b{font-size:19px}.test{font-size:27px;padding:26px 22px}.test button.blank{font-size:26px;min-width:120px}
  .item{width:56px;height:56px}.item img{width:48px;height:48px}.back:before{width:40px;height:22px}.tray{gap:4px;padding:5px;flex-wrap:wrap;justify-content:center;max-width:100%}.foot{gap:4px;padding:0 6px;flex-direction:column}
  .show img,.sheet>img{height:auto;width:92vw}
  .memo{font-size:24px;top:74px;width:88vw}.card .big{font-size:40px}.wind{width:140px;height:140px}.words button,.slots button{font-size:25px;padding:11px 13px 9px}.slots i{width:58px;height:38px}.end{font-size:18px}.end .to{font-size:28px}
 }
-@media (max-height:520px){.policy{left:var(--sl);transform:none}.sheet{padding:14px 3vw 70px}.paper{font-size:25px;padding:22px 34px}.paper.shaky{font-size:26px}.diary{font-size:23px;line-height:1.36}.diary h3{font-size:28px}.paper.small{padding:20px 30px}.test{font-size:25px}.test label{margin:5px 0}.test button.blank{font-size:24px;padding:5px 14px 4px}.test .go{margin-top:8px;padding:11px 20px 9px}.log{max-height:calc(100vh - 96px);padding:18px 26px}.close{bottom:calc(12px + var(--safe));padding:11px 24px 9px}.sheet.show{padding-top:14px}.memo{top:12px;font-size:22px;padding:10px 24px 9px}.item{width:52px;height:52px}.item img{width:44px;height:44px}.foot{bottom:calc(8px + var(--safe))}.back{height:44px}.back:before{width:40px;height:22px}.talk{min-height:104px;padding:24px 32px 14px}.line{font-size:18px;line-height:1.5}.title h1{font-size:42px}.wind{width:104px;height:104px}.title{padding-top:20px}}
+@media (max-height:520px){.policy{left:var(--sl);transform:none}.carry{position:absolute;right:var(--sr);bottom:var(--safe)}.sheet{padding:14px 3vw 70px}.paper{font-size:25px;padding:22px 34px}.paper.shaky{font-size:26px}.diary{font-size:23px;line-height:1.36}.diary h3{font-size:28px}.paper.small{padding:20px 30px}.test{font-size:25px}.test label{margin:5px 0}.test button.blank{font-size:24px;padding:5px 14px 4px}.test .go{margin-top:8px;padding:11px 20px 9px}.log{max-height:calc(100vh - 96px);padding:18px 26px}.close{bottom:calc(12px + var(--safe));padding:11px 24px 9px}.sheet.show{padding-top:14px}.memo{top:12px;font-size:22px;padding:10px 24px 9px}.item{width:52px;height:52px}.item img{width:44px;height:44px}.foot{bottom:calc(8px + var(--safe))}.back{height:44px}.back:before{width:40px;height:22px}.talk{min-height:104px;padding:24px 32px 14px}.line{font-size:18px;line-height:1.5}.title h1{font-size:42px}.wind{width:104px;height:104px}.title{padding-top:20px}}
 @media (max-height:520px) and (orientation:landscape){.foot{flex-direction:row;gap:14px}}
 @media (prefers-reduced-motion:reduce){.hot i,.next,.load svg{animation:none}.talkbox,.paper,.memo{animation:none}}
 </style>
@@ -223,6 +222,6 @@ html[lang=en] .paper:not(.ticket,.small,.test){max-width:min(660px,92vw)}html[la
 <div id="ui"></div>
 <div class="load"><svg viewBox="30 40 140 100" aria-hidden="true"><path d="M100 92c-14-34-62-38-62-4 0 26 34 30 56 24v14h12v-14c22 6 56 2 56-24 0-34-48-30-62 4zM52 90c0-16 26-14 36 6-14 6-36 6-36-6zm96 0c0 12-22 12-36 6 10-20 36-22 36-6z" fill="#d7ab57"/><circle cx="100" cy="104" r="11" fill="#f0d08c"/></svg><span>태엽을 찾는 중<small>첫 실행 몇 초 소요</small></span></div>
 <script>PACKS={"coach":"packs/coach.bin?v=19c05296","dining":"packs/dining.bin?v=1ffbe8de","dolls":"packs/dolls.bin?v=1971a3e1","elders":"packs/elders.bin?v=b45017f9","engine":"packs/engine.bin?v=66139cfa","living":"packs/living.bin?v=261b0626","outside":"packs/outside.bin?v=81dce0de","parlor":"packs/parlor.bin?v=76b694b5","sleeper":"packs/sleeper.bin?v=b4d7c339"}</script>
-<script src="app.js?v=50069e7c"></script>
+<script src="app.js?v=11b9c4b3"></script>
 </body>
 </html>

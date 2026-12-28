@@ -18,7 +18,7 @@
 <link rel="icon" href="icon-192.png?v=191591d3">
 <link rel="apple-touch-icon" href="icon-180.png?v=238cd17b">
 <link rel="manifest" href="manifest.webmanifest?v=0df7d2be">
-<link rel="preload" as="script" href="app.js?v=7e349d66">
+<link rel="preload" as="script" href="app.js?v=f54632eb">
 <link rel="preload" as="fetch" crossorigin href="packs/dining.bin?v=1ffbe8de">
 <link rel="preload" as="fetch" crossorigin href="packs/dolls.bin?v=1971a3e1">
 <link rel="preload" as="fetch" crossorigin href="packs/outside.bin?v=81dce0de">
@@ -48,7 +48,7 @@ button:focus-visible{outline:2px solid var(--brass2);outline-offset:3px}
 
 /* top line */
 .top{position:absolute;left:var(--sl);right:var(--sr);top:var(--st);display:flex;justify-content:space-between;align-items:flex-start;padding:18px 22px;pointer-events:none!important;transition:opacity .4s}
-.top>*{pointer-events:auto}
+.top button{pointer-events:auto}
 .plate{font:22px/1 title;color:var(--brass2);background:#15291f;border:1px solid #6d5426;box-shadow:0 0 0 3px #15291f,0 0 0 4px var(--brass);border-radius:999px;padding:9px 20px 7px;letter-spacing:.06em;margin:5px}
 .plate b{font-weight:400;color:var(--ink);margin-left:10px;letter-spacing:.02em}
 .menu{display:flex;gap:4px;margin-left:auto}
@@ -96,8 +96,7 @@ button:focus-visible{outline:2px solid var(--brass2);outline-offset:3px}
 .talk:before{content:"";position:absolute;inset:8px 13px;border:1px solid rgba(201,160,85,.55);border-left-width:0;border-right-width:0;pointer-events:none}
 @keyframes rise{from{opacity:0;transform:translate(-50%,14px)}}
 .name{position:absolute;bottom:calc(100% - 14px);font:21px/1 title;padding:9px 16px 7px;border-radius:3px;letter-spacing:.04em;box-shadow:0 2px 8px rgba(0,0,0,.4);z-index:2}
-.talkwrap{position:absolute;inset:0;pointer-events:none!important}
-.talkwrap>*{pointer-events:auto}
+.talkwrap{position:absolute;inset:0;cursor:pointer;touch-action:none}
 .name.him{background:var(--navy);left:44px}
 .name.her{background:var(--red);right:44px}
 .name.etc{background:#4a3a24;left:44px}
@@ -223,6 +222,6 @@ html[lang=en] .paper:not(.ticket,.small,.test){max-width:min(660px,92vw)}html[la
 <div id="ui"></div>
 <div class="load"><svg viewBox="30 40 140 100" aria-hidden="true"><path d="M100 92c-14-34-62-38-62-4 0 26 34 30 56 24v14h12v-14c22 6 56 2 56-24 0-34-48-30-62 4zM52 90c0-16 26-14 36 6-14 6-36 6-36-6zm96 0c0 12-22 12-36 6 10-20 36-22 36-6z" fill="#d7ab57"/><circle cx="100" cy="104" r="11" fill="#f0d08c"/></svg><span>태엽을 찾는 중<small>첫 실행 몇 초 소요</small></span></div>
 <script>PACKS={"dining":"packs/dining.bin?v=1ffbe8de","dolls":"packs/dolls.bin?v=1971a3e1","elders":"packs/elders.bin?v=b45017f9","outside":"packs/outside.bin?v=81dce0de","sleeper":"packs/sleeper.bin?v=b4d7c339"}</script>
-<script src="app.js?v=7e349d66"></script>
+<script src="app.js?v=f54632eb"></script>
 </body>
 </html>
